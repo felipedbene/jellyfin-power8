@@ -1,0 +1,66 @@
+{
+  "dashboard": {
+    "title": "Transcoding Benchmark: POWER8 vs x86",
+    "uid": "transcode-bench-p8",
+    "tags": ["benchmark", "power8", "transcoding"],
+    "panels": [
+      {
+        "title": "Single Stream Speed (Xx realtime)",
+        "type": "barchart",
+        "gridPos": {"h": 10, "w": 12, "x": 0, "y": 0},
+        "fieldConfig": {
+          "defaults": {
+            "unit": "x",
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": 0},
+                {"color": "yellow", "value": 1},
+                {"color": "green", "value": 2}
+              ]
+            }
+          }
+        },
+        "targets": [{
+          "expr": "transcode_bench_speed{test!=\"parallel\"}",
+          "legendFormat": "{{hostname}} | {{input}} → {{target}} | {{preset}} | {{codec}}"
+        }]
+      },
+      {
+        "title": "Parallel Stream Scaling (avg speed per stream)",
+        "type": "timeseries",
+        "gridPos": {"h": 10, "w": 12, "x": 12, "y": 0},
+        "fieldConfig": {
+          "defaults": {"unit": "x"}
+        },
+        "targets": [{
+          "expr": "transcode_bench_parallel_avg_speed",
+          "legendFormat": "{{hostname}} ({{arch}}) — {{streams}} streams"
+        }]
+      },
+      {
+        "title": "FPS by Resolution & Preset",
+        "type": "barchart",
+        "gridPos": {"h": 10, "w": 12, "x": 0, "y": 10},
+        "fieldConfig": {
+          "defaults": {"unit": "fps"}
+        },
+        "targets": [{
+          "expr": "transcode_bench_fps",
+          "legendFormat": "{{hostname}} | {{input}} → {{target}} @ {{preset}}"
+        }]
+      },
+      {
+        "title": "Codec Comparison (H.264 vs H.265)",
+        "type": "bargauge",
+        "gridPos": {"h": 10, "w": 12, "x": 12, "y": 10},
+        "fieldConfig": {
+          "defaults": {"unit": "x"}
+        },
+        "targets": [{
+          "expr": "transcode_bench_speed{preset=\"medium\",target=\"1920:1080\"}",
+          "legendFormat": "{{hostname}} — {{codec}}"
+        }]
+      }
+    ]
+  }
+}
